@@ -1,37 +1,41 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./app.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        primary: '#10B981',
-        primaryDark: '#059669',
-        accent: '#06B6D4',
-        accentDark: '#0891B2',
-        neon: '#A78BFA',
-        bgDark: '#0A0A0F',
-        cardDark: '#111118',
+        ink: {
+          950: '#07060d',
+          900: '#0e0c18',
+          850: '#13111f',
+          800: '#1a1728',
+          700: '#2a2640',
+        },
+        volt: {
+          DEFAULT: '#a78bfa',
+          dim: '#8b5cf6',
+        },
+        iris: '#60a5fa',
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-      },
-      animation: {
-        'spin-slow': 'spin 8s linear infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
+      fontFamily: {
+        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
         },
-        'glow-pulse': {
-          '0%, 100%': { opacity: '0.4' },
-          '50%': { opacity: '0.8' },
+        aurora: {
+          '0%, 100%': { transform: 'translate(0,0) scale(1)' },
+          '33%': { transform: 'translate(6%,-4%) scale(1.08)' },
+          '66%': { transform: 'translate(-5%,5%) scale(0.95)' },
         },
+      },
+      animation: {
+        marquee: 'marquee 40s linear infinite',
+        aurora: 'aurora 18s ease-in-out infinite',
       },
     },
   },

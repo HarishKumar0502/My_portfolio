@@ -1,91 +1,102 @@
-import { motion } from 'framer-motion';
-import { Brain, Cpu, Globe, Code2, Zap, Target } from 'lucide-react';
+import { Award, BookOpen, GraduationCap, Sparkles } from 'lucide-react'
+import { Card, Reveal, SectionHeader } from './ui'
+import { certifications, education, experience, projects } from '../data'
+
+const stats = [
+  { value: projects.length, label: 'Projects' },
+  { value: experience.length, label: 'Industry roles' },
+  { value: certifications.length, label: 'Certifications' },
+]
 
 export default function About() {
-  const highlights = [
-    { icon: Brain, label: 'AI Engineer', desc: 'Deep Learning & Neural Networks', color: 'text-primary' },
-    { icon: Cpu, label: 'Computer Vision', desc: 'YOLO, OpenCV & Image Processing', color: 'text-accent' },
-    { icon: Globe, label: 'Web Developer', desc: 'React, FastAPI & Full-Stack', color: 'text-neon' },
-  ];
-
-  const stats = [
-    { icon: Code2, value: '11+', label: 'Repositories' },
-    { icon: Zap, value: '5+', label: 'Projects Built' },
-    { icon: Target, value: '7.5', label: 'CGPA' },
-  ];
-
   return (
-    <section id="about" className="py-24 px-6 relative z-10">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-sm font-mono text-primary uppercase tracking-widest mb-4 block">Get to know me</span>
-          <h2 className="text-3xl md:text-5xl font-bold mb-8 text-white">
-            About <span className="text-glow-green text-primary">Me</span>
-          </h2>
-          <div className="glass-card p-8 md:p-10 text-lg text-slate-300 leading-relaxed text-left md:text-center shadow-lg">
-            <p className="mb-4">
-              Motivated Computer Science student specializing in <span className="text-primary font-semibold">AI</span> and <span className="text-accent font-semibold">Computer Vision</span>, with hands-on experience in deep learning, web development, and real-world problem solving.
-            </p>
-            <p className="text-slate-400">
-              I enjoy building intelligent systems that solve practical problems — from detecting engineering symbols in blueprints to forecasting electricity demand. Currently a <span className="text-white font-medium">Freelance AI Engineer</span> delivering end-to-end AI solutions.
-            </p>
-          </div>
-        </motion.div>
+    <section id="about" className="py-28 md:py-36">
+      <div className="container-x">
+        <SectionHeader eyebrow="About" title="I turn pixels and text into" accent="decisions." />
 
-        {/* Highlight Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          {highlights.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="glass-card p-6 flex flex-col items-center justify-center gap-4 text-center group"
-              >
-                <div className="p-4 rounded-2xl bg-zinc-900/80 border border-white/5 group-hover:border-primary/30 transition-all duration-500 group-hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]">
-                  <Icon size={32} className={`${item.color} group-hover:scale-110 transition-transform`} />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white mb-1">{item.label}</h3>
-                  <p className="text-sm text-slate-500">{item.desc}</p>
-                </div>
-              </motion.div>
-            );
-          })}
+        <div className="grid gap-4 md:grid-cols-6">
+          <Reveal className="md:col-span-4">
+            <Card className="h-full p-7 md:p-9">
+              <Sparkles size={18} className="text-volt" />
+              <p className="mt-6 text-xl leading-relaxed text-zinc-300 md:text-2xl md:leading-snug">
+                A motivated <span className="text-white">Computer Science</span> engineer with strong
+                analytical skills and a solid grounding in programming and{' '}
+                <span className="text-white">AI fundamentals</span> — eager to learn, adapt, and apply that
+                knowledge to real-world engineering problems.
+              </p>
+              <p className="mt-5 text-zinc-500">
+                My work spans computer vision (YOLO, OpenCV, CNNs), LLM apps (LangChain, RAG, Groq) and the
+                FastAPI services behind them. I'm currently interning at Hanodale Solutions and Global Tech
+                Professionals while completing my integrated M.Tech.
+              </p>
+            </Card>
+          </Reveal>
+
+          <Reveal delay={0.08} className="md:col-span-2">
+            <Card className="flex h-full flex-col justify-between gap-8 p-7">
+              <div className="flex items-center justify-between">
+                <span className="eyebrow">Currently</span>
+                <span className="chip !text-volt">live</span>
+              </div>
+              <ul className="space-y-4">
+                {experience
+                  .filter((e) => e.current)
+                  .map((e) => (
+                    <li key={e.company}>
+                      <p className="font-medium text-white">{e.role}</p>
+                      <p className="text-sm text-zinc-500">{e.company}</p>
+                    </li>
+                  ))}
+              </ul>
+            </Card>
+          </Reveal>
+
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={0.1 + i * 0.06} className="md:col-span-2">
+              <Card className="p-7">
+                <p className="text-5xl font-semibold tracking-tighter text-white md:text-6xl">{s.value}</p>
+                <p className="mt-2 font-mono text-xs uppercase tracking-[0.15em] text-zinc-500">{s.label}</p>
+              </Card>
+            </Reveal>
+          ))}
+
+          <Reveal delay={0.1} className="md:col-span-3">
+            <Card className="h-full p-7">
+              <div className="flex items-center gap-2 text-zinc-500">
+                <GraduationCap size={16} />
+                <span className="eyebrow">Education</span>
+              </div>
+              <p className="mt-5 text-lg font-medium text-white">{education.degree}</p>
+              <p className="mt-1 text-zinc-400">{education.school}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <span className="chip">{education.period}</span>
+                <span className="chip">{education.place}</span>
+                <span className="chip !text-volt">CGPA {education.cgpa}</span>
+              </div>
+            </Card>
+          </Reveal>
+
+          <Reveal delay={0.16} className="md:col-span-3">
+            <Card className="h-full p-7">
+              <div className="flex items-center gap-2 text-zinc-500">
+                <Award size={16} />
+                <span className="eyebrow">Certifications</span>
+              </div>
+              <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                {certifications.map((c) => (
+                  <li key={c.name} className="flex items-start gap-2.5">
+                    <BookOpen size={14} className="mt-1 shrink-0 text-volt/70" />
+                    <span>
+                      <span className="block text-sm text-white">{c.name}</span>
+                      <span className="block text-xs text-zinc-500">{c.issuer}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </Reveal>
         </div>
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 + index * 0.1 }}
-                className="text-center p-4 rounded-xl bg-cardDark/40 border border-white/5"
-              >
-                <Icon size={18} className="text-primary mx-auto mb-2" />
-                <div className="text-2xl font-bold text-white font-mono">{stat.value}</div>
-                <div className="text-xs text-slate-500 mt-1">{stat.label}</div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        <div className="section-line"></div>
       </div>
     </section>
-  );
+  )
 }

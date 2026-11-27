@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "release": "vite build && node scripts/publish-root.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
@@ -20,7 +21,6 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-icons": "^5.7.0",
-    "react-type-animation": "^3.2.0",
     "vite": "^8.1.5"
   },
   "devDependencies": {
